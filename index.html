@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acoso Sexual Laboral · Colombia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep: #1a0a2e;
+    --purple: #2d1060;
+    --rose: #c0394b;
+    --rose2: #e05568;
+    --violet: #7b4fa6;
+    --gold: #e8b84b;
+    --mint: #2ecc87;
+    --light: rgba(255,255,255,0.85);
+    --muted: rgba(255,255,255,0.5);
+    --border: rgba(232,184,75,0.2);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--deep);
+    color: var(--light);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* BACKGROUND TEXTURE */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(123,79,166,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(192,57,75,0.15) 0%, transparent 50%);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* SPLASH */
+  #splash {
+    position: fixed; inset: 0;
+    background: var(--deep);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 999; padding: 32px; text-align: center;
+  }
+  .splash-badge {
+    background: rgba(192,57,75,0.15);
+    border: 1px solid var(--rose);
+    border-radius: 30px;
+    padding: 6px 18px;
+    font-size: 11px;
+    color: var(--rose2);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+  #splash h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    color: var(--gold);
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  #splash p { font-size: 13px; color: var(--muted); margin-bottom: 30px; line-height: 1.6; }
+  .btn-enter {
+    background: linear-gradient(135deg, var(--rose), var(--violet));
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 24px rgba(192,57,75,0.3);
+  }
+  .btn-enter:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(192,57,75,0.4); }
+  .splash-brand { font-size: 10px; color: rgba(232,184,75,0.5); margin-top: 28px; }
+
+  /* APP */
+  #app { display: none; position: relative; z-index: 1; }
+
+  /* HEADER */
+  header {
+    background: rgba(26,10,46,0.95);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 18px 10px;
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+  .h-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .h-icon { font-size: 26px; }
+  .h-title { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--gold); }
+  .h-sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+  /* TABS */
+  .tabs {
+    display: flex; gap: 6px; overflow-x: auto;
+    scrollbar-width: none; padding-bottom: 2px;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--muted);
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-family: 'Outfit', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: linear-gradient(135deg, var(--rose), var(--violet));
+    color: white;
+    border-color: transparent;
+    font-weight: 600;
+  }
+
+  /* SECTIONS */
+  .sec { display: none; padding: 18px 16px 100px; max-width: 600px; margin: 0 auto; }
+  .sec.active { display: block; animation: fadeUp 0.3s ease; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+  /* SECTION HEADING */
+  .sec-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .sec-sub { font-size: 12px; color: var(--muted); margin-bottom: 18px; line-height: 1.5; }
+
+  /* CARDS */
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .card-icon { font-size: 22px; }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px; color: var(--gold);
+  }
+  .card-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .card p { font-size: 13px; color: rgba(255,255,255,0.78); line-height: 1.65; margin-bottom: 8px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* HIGHLIGHT */
+  .hl {
+    border-left: 3px solid var(--gold);
+    background: rgba(232,184,75,0.07);
+    border-radius: 8px;
+    padding: 11px 13px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.82);
+    line-height: 1.65;
+    margin: 10px 0;
+  }
+  .hl.red { border-color: var(--rose); background: rgba(192,57,75,0.08); }
+  .hl.green { border-color: var(--mint); background: rgba(46,204,135,0.08); }
+  .hl.violet { border-color: var(--violet); background: rgba(123,79,166,0.1); }
+
+  /* LIST */
+  .law-list { list-style: none; }
+  .law-list li {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.55;
+  }
+  .law-list li:last-child { border-bottom: none; }
+  .dot {
+    width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; flex-shrink: 0; margin-top: 1px;
+  }
+  .dot.gold { background: rgba(232,184,75,0.15); border: 1px solid var(--gold); color: var(--gold); }
+  .dot.red { background: rgba(192,57,75,0.15); border: 1px solid var(--rose); color: var(--rose2); }
+  .dot.green { background: rgba(46,204,135,0.15); border: 1px solid var(--mint); color: var(--mint); }
+
+  /* STATS */
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .stat {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px; text-align: center;
+  }
+  .stat-n { font-family: 'Cormorant Garamond', serif; font-size: 30px; color: var(--gold); }
+  .stat-l { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+  /* PENA CARD */
+  .pena-card {
+    background: rgba(192,57,75,0.08);
+    border: 1px solid rgba(192,57,75,0.3);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .pena-title { font-weight: 600; font-size: 14px; color: var(--rose2); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+  .pena-art {
+    display: inline-block;
+    background: rgba(192,57,75,0.2);
+    border: 1px solid rgba(192,57,75,0.4);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 10px;
+    color: var(--rose2);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .pena-card p { font-size: 13px; color: rgba(255,255,255,0.72); line-height: 1.6; }
+  .pena-row {
+    display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;
+  }
+  .pena-tag {
+    background: rgba(192,57,75,0.2);
+    border: 1px solid rgba(192,57,75,0.4);
+    border-radius: 20px;
+    padding: 4px 11px;
+    font-size: 11px;
+    color: var(--rose2);
+    font-weight: 600;
+  }
+  .pena-tag.v { background: rgba(123,79,166,0.2); border-color: var(--violet); color: #c49fe8; }
+
+  /* STEP */
+  .steps { }
+  .step {
+    display: flex; gap: 14px;
+    padding-bottom: 20px;
+    position: relative;
+  }
+  .step::after {
+    content: '';
+    position: absolute;
+    left: 17px; top: 36px;
+    width: 2px; height: calc(100% - 16px);
+    background: var(--border);
+  }
+  .step:last-child::after { display: none; }
+  .step-n {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose), var(--violet));
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px;
+    flex-shrink: 0;
+  }
+  .step-body { flex: 1; padding-top: 5px; }
+  .step-body strong { display: block; font-size: 14px; margin-bottom: 4px; color: white; }
+  .step-body p { font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+  /* GRID PROT */
+  .prot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .prot-box {
+    background: rgba(46,204,135,0.07);
+    border: 1px solid rgba(46,204,135,0.25);
+    border-radius: 12px;
+    padding: 13px; text-align: center;
+  }
+  .prot-box .pi { font-size: 22px; margin-bottom: 6px; }
+  .prot-box p { font-size: 12px; color: rgba(255,255,255,0.72); line-height: 1.4; }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: 20px;
+    font-size: 11px; font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .badge.rose { background: rgba(192,57,75,0.15); color: var(--rose2); border: 1px solid var(--rose); }
+  .badge.gold { background: rgba(232,184,75,0.12); color: var(--gold); border: 1px solid var(--gold); }
+  .badge.violet { background: rgba(123,79,166,0.15); color: #c49fe8; border: 1px solid var(--violet); }
+
+  /* ACCORDION */
+  .acc-wrap { margin-bottom: 10px; }
+  .acc-h {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+  .acc-h.open { background: rgba(123,79,166,0.15); border-color: var(--violet); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .acc-arrow { transition: transform 0.3s; font-size: 12px; color: var(--muted); }
+  .acc-h.open .acc-arrow { transform: rotate(180deg); }
+  .acc-b {
+    display: none;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    padding: 13px 15px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.68);
+    line-height: 1.7;
+  }
+  .acc-b.open { display: block; }
+
+  /* VERIFICADOR */
+  .q-label { font-size: 13px; color: rgba(255,255,255,0.75); margin-bottom: 6px; font-weight: 500; }
+  .opts { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
+  .opt {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 11px 13px;
+    cursor: pointer;
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    transition: all 0.2s;
+  }
+  .opt input { accent-color: var(--rose); width: 15px; height: 15px; }
+  .opt:has(input:checked) {
+    background: rgba(192,57,75,0.12);
+    border-color: var(--rose);
+    color: white;
+  }
+  .btn-check {
+    width: 100%;
+    background: linear-gradient(135deg, var(--rose), var(--violet));
+    color: white; border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600; font-size: 15px;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: opacity 0.2s;
+  }
+  .btn-check:hover { opacity: 0.9; }
+  #r-si, #r-no { display: none; margin-top: 12px; border-radius: 12px; padding: 15px; }
+  #r-si { background: rgba(46,204,135,0.1); border: 1px solid rgba(46,204,135,0.35); }
+  #r-si h3 { color: var(--mint); font-size: 14px; margin-bottom: 8px; }
+  #r-no { background: rgba(232,184,75,0.08); border: 1px solid rgba(232,184,75,0.3); }
+  #r-no h3 { color: var(--gold); font-size: 14px; margin-bottom: 8px; }
+  #r-si p, #r-no p { font-size: 13px; color: rgba(255,255,255,0.78); line-height: 1.6; }
+
+  /* ESCRACHO BOX */
+  .escrache-box {
+    background: rgba(123,79,166,0.12);
+    border: 1px solid rgba(123,79,166,0.4);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .escrache-box h3 { color: #c49fe8; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .escrache-box p { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.65; margin-bottom: 8px; }
+
+  /* DISCLAIMER */
+  .disc {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.6;
+    text-align: center;
+    margin-top: 16px;
+  }
+
+  /* FOOTER */
+  footer {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: rgba(26,10,46,0.97);
+    border-top: 1px solid var(--border);
+    padding: 10px 16px 14px;
+    text-align: center;
+    font-size: 10px;
+    color: rgba(232,184,75,0.55);
+    backdrop-filter: blur(10px);
+    z-index: 50;
+  }
+
+  hr.div { border: none; border-top: 1px solid rgba(255,255,255,0.07); margin: 12px 0; }
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-badge">Guía Legal Colombia 2025</div>
+  <h1>Acoso Sexual<br>en el Trabajo</h1>
+  <p>Conoce tus derechos, el proceso de denuncia,<br>las sanciones y cuándo la denuncia puede<br>volverse en tu contra</p>
+  <button class="btn-enter" onclick="go()">Conocer mis derechos →</button>
+  <p class="splash-brand">Desarrollada por Vibras Positivas HM — Derechos de Autor Reservados</p>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <header>
+    <div class="h-top">
+      <span class="h-icon">🛡️</span>
+      <div>
+        <p class="h-title">Acoso Sexual Laboral · Colombia</p>
+        <p class="h-sub">Ley 2365/2024 · Ley 1010/2006 · Código Penal</p>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" onclick="show('inicio',this)">Inicio</button>
+      <button class="tab" onclick="show('definicion',this)">¿Qué es?</button>
+      <button class="tab" onclick="show('denuncia',this)">Cómo denunciar</button>
+      <button class="tab" onclick="show('protecciones',this)">Protecciones</button>
+      <button class="tab" onclick="show('injuria',this)">Injuria y Calumnia</button>
+      <button class="tab" onclick="show('escrache',this)">Escrache</button>
+      <button class="tab" onclick="show('verificador',this)">¿Aplica a mí?</button>
+    </nav>
+  </header>
+
+  <!-- INICIO -->
+  <div id="inicio" class="sec active">
+    <p class="sec-title">El Acoso Sexual en el Trabajo</p>
+    <p class="sec-sub">Una realidad que afecta a millones de colombianos</p>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-n">17%</div>
+        <div class="stat-l">De mujeres afectadas por acoso en el trabajo cada año</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">13%</div>
+        <div class="stat-l">De hombres afectados por acoso laboral sexual</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">📋</span>
+        <div>
+          <p class="card-title">Marco Legal Actualizado</p>
+          <p class="card-sub">Normas vigentes en 2025</p>
+        </div>
+      </div>
+      <ul class="law-list">
+        <li><span class="dot gold">📜</span><div><strong>Ley 1010 de 2006:</strong> Previene, corrige y sanciona el acoso laboral en empresas públicas y privadas</div></li>
+        <li><span class="dot gold">📜</span><div><strong>Ley 2365 de 2024:</strong> Ley específica contra el acoso sexual laboral — modifica y amplía la Ley 1010</div></li>
+        <li><span class="dot gold">📜</span><div><strong>Ley 2466 de 2025 (Reforma Laboral):</strong> Arts. 16 a 21 refuerzan protecciones y sanciones</div></li>
+        <li><span class="dot gold">📜</span><div><strong>Resolución 3461 de 2025 (MinTrabajo):</strong> Nuevas reglas para el Comité de Convivencia Laboral</div></li>
+        <li><span class="dot gold">📜</span><div><strong>Art. 210A Código Penal:</strong> Tipifica el acoso sexual como delito penal</div></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">⚡</span>
+        <div><p class="card-title">Lo más importante que debes saber</p></div>
+      </div>
+      <ul class="law-list">
+        <li><span class="dot green">✓</span><div>Tienes derecho a denunciar <strong>sin temor a perder tu empleo</strong></div></li>
+        <li><span class="dot green">✓</span><div>El acoso puede ser de jefe a empleado, entre compañeros, o de empleado a jefe</div></li>
+        <li><span class="dot green">✓</span><div>Puede ocurrir incluso <strong>una sola vez</strong> si la conducta es grave</div></li>
+        <li><span class="dot red">!</span><div>Denunciar públicamente (escrache) puede exponerte a demandas por injuria o calumnia</div></li>
+        <li><span class="dot red">!</span><div>Las multas por acoso van de <strong>2 a 10 SMMLV</strong> para el agresor y el empleador que lo tolere</div></li>
+      </ul>
+    </div>
+
+    <div class="disc">
+      ⚖️ Esta app es informativa y se basa en legislación colombiana vigente. No reemplaza asesoría jurídica profesional. Ante una situación de acoso, busca apoyo legal especializado.
+    </div>
+  </div>
+
+  <!-- DEFINICIÓN -->
+  <div id="definicion" class="sec">
+    <p class="sec-title">¿Qué es el Acoso Sexual Laboral?</p>
+    <p class="sec-sub">Definición legal según la Ley 2365 de 2024</p>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">📖</span>
+        <div><p class="card-title">Definición Legal</p></div>
+      </div>
+      <div class="hl violet">
+        "Todo acto de persecución, hostigamiento o asedio de carácter o connotación sexual, que se manifieste por relaciones de poder vertical u horizontal, mediadas por la edad, sexo, género, orientación sexual, posición laboral, social o económica, que se dé una o varias veces en contra de otra persona en el contexto laboral."
+        <br><small style="color:var(--muted);font-size:11px;margin-top:4px;display:block">Ley 2365 de 2024, Art. 2</small>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">🔍</span>
+        <div><p class="card-title">¿Qué conductas constituyen acoso sexual?</p></div>
+      </div>
+      <ul class="law-list">
+        <li><span class="dot red">!</span><div>Comentarios, insinuaciones o proposiciones sexuales no deseadas</div></li>
+        <li><span class="dot red">!</span><div>Contacto físico no consentido de carácter sexual</div></li>
+        <li><span class="dot red">!</span><div>Mensajes, imágenes o videos de contenido sexual enviados sin consentimiento</div></li>
+        <li><span class="dot red">!</span><div>Solicitar favores sexuales a cambio de beneficios laborales (ascensos, aumentos, estabilidad)</div></li>
+        <li><span class="dot red">!</span><div>Miradas o gestos lascivos persistentes que generan incomodidad</div></li>
+        <li><span class="dot red">!</span><div>Chistes o comentarios de contenido sexual que degraden a la persona</div></li>
+        <li><span class="dot red">!</span><div>Persecución o seguimiento de carácter sexual dentro o fuera del trabajo</div></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">↕️</span>
+        <div><p class="card-title">¿Quién puede ser agresor o víctima?</p></div>
+      </div>
+      <ul class="law-list">
+        <li><span class="dot gold">↓</span><div><strong>Descendente:</strong> Jefe o superior sobre empleado (la forma más común)</div></li>
+        <li><span class="dot gold">↔</span><div><strong>Horizontal:</strong> Entre compañeros de trabajo del mismo nivel</div></li>
+        <li><span class="dot gold">↑</span><div><strong>Ascendente:</strong> Empleado sobre su superior jerárquico</div></li>
+      </ul>
+      <div class="hl">
+        💡 La Ley aplica a todos los tipos de relación laboral — empleados, contratistas, aprendices. Hombres y mujeres pueden ser víctimas o agresores.
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge rose">¿CUÁNDO APLICA CON UN SOLO ACTO?</span>
+      <p>Excepcionalmente, <strong>un solo acto</strong> puede constituir acoso si la conducta es lo suficientemente grave para ofender por sí sola la dignidad humana, la integridad física, la libertad sexual u otros derechos fundamentales de la víctima.</p>
+    </div>
+  </div>
+
+  <!-- CÓMO DENUNCIAR -->
+  <div id="denuncia" class="sec">
+    <p class="sec-title">Cómo Denunciar el Acoso Sexual</p>
+    <p class="sec-sub">Ruta legal paso a paso en Colombia</p>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-head">
+        <span class="card-icon">📸</span>
+        <div><p class="card-title">Primero: Reúne pruebas</p></div>
+      </div>
+      <ul class="law-list">
+        <li><span class="dot green">✓</span><div>Capturas de pantalla de mensajes, chats o correos</div></li>
+        <li><span class="dot green">✓</span><div>Registros de llamadas o audios (si es legalmente posible captarlos)</div></li>
+        <li><span class="dot green">✓</span><div>Testigos que hayan presenciado la conducta</div></li>
+        <li><span class="dot green">✓</span><div>Diario con fechas, horas y descripción detallada de cada incidente</div></li>
+        <li><span class="dot green">✓</span><div>Cualquier evidencia física (notas, regalos no deseados, etc.)</div></li>
+      </ul>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">1</div>
+        <div class="step-body">
+          <strong>Comité de Convivencia Laboral (primer paso)</strong>
+          <p>Presenta queja escrita ante el Comité de Convivencia Laboral de tu empresa. Es confidencial, preventivo y busca soluciones. Todas las empresas están obligadas a tenerlo (Resolución 3461/2025).</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">2</div>
+        <div class="step-body">
+          <strong>Inspector de Trabajo (paralelo o si el comité falla)</strong>
+          <p>Puedes acudir al Inspector de Trabajo de tu localidad. La denuncia debe ser escrita, detallando los hechos y adjuntando pruebas sumarias. La autoridad conminará al empleador a actuar.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">3</div>
+        <div class="step-body">
+          <strong>Ministerio de Trabajo</strong>
+          <p>Si el problema persiste, presenta denuncia formal ante el Ministerio. Puede imponer multas de 2 a 10 SMMLV tanto al agresor como al empleador que tolere la situación.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">4</div>
+        <div class="step-body">
+          <strong>Denuncia Penal (Fiscalía / URI)</strong>
+          <p>El acoso sexual es un delito penal (Art. 210A Código Penal). Puedes denunciar en la Fiscalía, URI, SAU o CAIVAS (Centro de Atención a Víctimas de Abuso Sexual).</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">5</div>
+        <div class="step-body">
+          <strong>Defensoría del Pueblo / Personería</strong>
+          <p>Estas entidades brindan orientación y acompañamiento gratuito, especialmente si eres servidor público o la empresa no tiene comité de convivencia.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">🏢</span>
+        <div><p class="card-title">Obligaciones del Empleador (Ley 2365/2024)</p></div>
+      </div>
+      <ul class="law-list">
+        <li><span class="dot red">!</span><div>Implementar <strong>política interna</strong> contra el acoso sexual</div></li>
+        <li><span class="dot red">!</span><div>Crear <strong>canal de denuncia confidencial</strong> (puede ser independiente del comité)</div></li>
+        <li><span class="dot red">!</span><div>Ante denuncia: lanzar <strong>campaña inmediata</strong> de transformación del ambiente laboral</div></li>
+        <li><span class="dot red">!</span><div>Publicar trimestralmente el número de quejas y sanciones en canales de la empresa</div></li>
+        <li><span class="dot red">!</span><div>Reportar casos al Sistema <strong>SIVIGE</strong> en máximo 10 días del cierre del trimestre</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PROTECCIONES -->
+  <div id="protecciones" class="sec">
+    <p class="sec-title">Tus Protecciones Legales</p>
+    <p class="sec-sub">Derechos que tienes si denuncias acoso sexual</p>
+
+    <div class="prot-grid" style="margin-bottom:14px">
+      <div class="prot-box">
+        <div class="pi">🚫</div>
+        <p>No pueden <strong>despedirte</strong> por haber denunciado</p>
+      </div>
+      <div class="prot-box">
+        <div class="pi">🔒</div>
+        <p>Tu denuncia es tratada con total <strong>confidencialidad</strong></p>
+      </div>
+      <div class="prot-box">
+        <div class="pi">⚖️</div>
+        <p>Despido en 6 meses post-denuncia es <strong>ineficaz</strong> (sin efecto)</p>
+      </div>
+      <div class="prot-box">
+        <div class="pi">🏛️</div>
+        <p>Puedes pedir <strong>traslado</strong> a otra dependencia</p>
+      </div>
+      <div class="prot-box">
+        <div class="pi">📢</div>
+        <p>Tus testigos también están <strong>protegidos</strong> de represalias</p>
+      </div>
+      <div class="prot-box">
+        <div class="pi">🩺</div>
+        <p>Derecho a <strong>atención integral</strong> y restablecimiento de derechos</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">⚡</span>
+        <div><p class="card-title">Garantías Anti-Retaliación (Art. 11 Ley 1010)</p></div>
+      </div>
+      <div class="hl green">
+        ✅ Si te despiden dentro de los <strong>6 meses</strong> siguientes a tu denuncia de acoso, ese despido <strong>no tiene efecto legal</strong> siempre que la autoridad competente verifique que denunciaste por acoso real.
+      </div>
+      <p>Para servidores públicos: el empleador que use la insolvencia del trabajador como motivo de despido incurre en <strong>mala conducta</strong>. El Ministerio Público puede ejercer poder preferente en la investigación.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">💰</span>
+        <div><p class="card-title">Sanciones al Agresor y al Empleador</p></div>
+      </div>
+      <ul class="law-list">
+        <li><span class="dot red">$</span><div>Multa de <strong>2 a 10 SMMLV</strong> para el agresor</div></li>
+        <li><span class="dot red">$</span><div>Misma multa para el <strong>empleador que tolere</strong> el acoso</div></li>
+        <li><span class="dot red">!</span><div>Para servidores públicos: <strong>falta disciplinaria gravísima</strong></div></li>
+        <li><span class="dot red">!</span><div>Puede implicar terminación del contrato sin justa causa a favor de la víctima</div></li>
+        <li><span class="dot red">!</span><div>Obligación de pagar a EPS y ARL los gastos por daños a la salud de la víctima</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- INJURIA Y CALUMNIA -->
+  <div id="injuria" class="sec">
+    <p class="sec-title">Injuria y Calumnia</p>
+    <p class="sec-sub">El riesgo legal al denunciar públicamente · Código Penal</p>
+
+    <div class="card">
+      <span class="badge violet">⚠️ RIESGO REAL AL DENUNCIAR</span>
+      <p>Al denunciar acoso sexual —especialmente en redes sociales— puedes ejercer el derecho al escrache. Sin embargo, si los hechos no se pueden probar o se exageran, el denunciado puede demandarte por injuria o calumnia.</p>
+    </div>
+
+    <div class="pena-card">
+      <span class="pena-art">Artículo 220 — Código Penal</span>
+      <p class="pena-title">🗣️ Injuria</p>
+      <p>Hacer a otra persona imputaciones deshonrosas que afecten su honor y buen nombre, aunque no sean falsas. Incluye calificativos ofensivos, publicaciones degradantes o acusaciones que humillen sin ser necesariamente un delito.</p>
+      <div class="pena-row">
+        <span class="pena-tag">🔒 16 a 54 meses de prisión</span>
+        <span class="pena-tag v">💰 13,33 a 1.500 SMMLV de multa</span>
+      </div>
+    </div>
+
+    <div class="pena-card">
+      <span class="pena-art">Artículo 221 — Código Penal</span>
+      <p class="pena-title">📢 Calumnia</p>
+      <p>Imputar falsamente a otra persona la comisión de una conducta punible (acusar a alguien de un delito que no cometió). Es más grave que la injuria porque implica acusación de un hecho delictivo falso.</p>
+      <div class="pena-row">
+        <span class="pena-tag">🔒 16 a 72 meses de prisión</span>
+        <span class="pena-tag v">💰 13,33 a 1.500 SMMLV de multa</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">🔄</span>
+        <div><p class="card-title">Diferencia clave entre Injuria y Calumnia</p></div>
+      </div>
+      <ul class="law-list">
+        <li><span class="dot red">I</span><div><strong>Injuria:</strong> No requiere que lo dicho sea falso. Puede ser verdad pero ofensivo. Ej: publicar fotos íntimas sin consentimiento con comentarios denigrantes.</div></li>
+        <li><span class="dot red">C</span><div><strong>Calumnia:</strong> Requiere que la acusación sea falsa. Ej: decir "X me violó" cuando no ocurrió ninguna conducta de ese tipo.</div></li>
+      </ul>
+      <div class="hl red">
+        ⚠️ La <strong>verdad</strong> puede ser defensa en la calumnia, pero NO necesariamente en la injuria. Incluso una afirmación verdadera puede constituir injuria si se expresa de forma deshonrosa.
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge gold">PREGUNTAS FRECUENTES</span>
+      <div class="acc-wrap" style="margin-top:10px">
+        <div class="acc-h" onclick="acc(this)">¿Puedo ser demandada por injuria si cuento lo que me pasó? <span class="acc-arrow">▾</span></div>
+        <div class="acc-b">Posiblemente sí, si nombras a alguien y no puedes probar los hechos. La clave es tener evidencia sólida y describir los hechos (no hacer juicios de valor ofensivos). Siempre es mejor tramitar la denuncia por las vías legales antes de hacer declaraciones públicas.</div>
+      </div>
+      <div class="acc-wrap">
+        <div class="acc-h" onclick="acc(this)">¿Pueden demandarme si digo la verdad? <span class="acc-arrow">▾</span></div>
+        <div class="acc-b">En Colombia, la verdad exime de calumnia pero no siempre de injuria. Si describes los hechos de manera objetiva y no con lenguaje ofensivo o deshonroso, el riesgo disminuye. Un abogado puede orientarte sobre cómo comunicarlo correctamente.</div>
+      </div>
+      <div class="acc-wrap">
+        <div class="acc-h" onclick="acc(this)">¿El acosador puede demandar si ya fue sancionado? <span class="acc-arrow">▾</span></div>
+        <div class="acc-b">Si ya existe una sanción o investigación en su contra por los mismos hechos, eso sirve como prueba de veracidad y debilita enormemente una demanda por calumnia. Pero siempre busca acompañamiento jurídico.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ESCRACHE -->
+  <div id="escrache" class="sec">
+    <p class="sec-title">El Escrache en Redes Sociales</p>
+    <p class="sec-sub">¿Derecho o riesgo legal? La línea delgada</p>
+
+    <div class="escrache-box">
+      <h3>📱 ¿Qué es el escrache?</h3>
+      <p>Es la denuncia pública de una persona —generalmente en redes sociales— por conductas consideradas inaceptables, como el acoso sexual. En Colombia existe el <strong>derecho a la libertad de expresión</strong> y el <strong>derecho a informar</strong>, lo que puede amparar el escrache.</p>
+      <p>Sin embargo, este derecho no es absoluto: tiene límites cuando vulnera el honor, el buen nombre y la presunción de inocencia de otras personas.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">✅</span>
+        <div><p class="card-title">Cuándo el escrache puede estar amparado</p></div>
+      </div>
+      <ul class="law-list">
+        <li><span class="dot green">✓</span><div>Cuando describes <strong>hechos concretos y verificables</strong> que realmente ocurrieron</div></li>
+        <li><span class="dot green">✓</span><div>Cuando tienes <strong>evidencia</strong> que respalda lo que afirmas</div></li>
+        <li><span class="dot green">✓</span><div>Cuando usas un lenguaje <strong>objetivo y descriptivo</strong>, no ofensivo ni exagerado</div></li>
+        <li><span class="dot green">✓</span><div>Cuando el objetivo es <strong>informar y prevenir</strong>, no humillar</div></li>
+        <li><span class="dot green">✓</span><div>Cuando ya existe una <strong>denuncia formal</strong> o proceso legal en curso</div></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">⚠️</span>
+        <div><p class="card-title">Cuándo el escrache puede volverse peligroso</p></div>
+      </div>
+      <ul class="law-list">
+        <li><span class="dot red">✗</span><div>Si afirmas hechos que no puedes probar (puede ser calumnia)</div></li>
+        <li><span class="dot red">✗</span><div>Si usas lenguaje degradante, insultos o calificativos ofensivos (puede ser injuria)</div></li>
+        <li><span class="dot red">✗</span><div>Si el escrachiado no es una figura pública y se expone su vida privada sin relevancia</div></li>
+        <li><span class="dot red">✗</span><div>Si el contenido es difundido masivamente y causa daño desproporcionado a su reputación</div></li>
+        <li><span class="dot red">✗</span><div>Si incitas a otros a hacerle daño (puede configurar otros delitos)</div></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">💡</span>
+        <div><p class="card-title">Recomendación práctica</p></div>
+      </div>
+      <div class="hl">
+        El <strong>orden ideal es: primero denuncia formal, luego (si decides) escrache.</strong> Tener una denuncia activa fortalece tu posición legal si el acosador te demanda por injuria o calumnia, y reduce significativamente tu exposición.
+      </div>
+      <p>Antes de publicar en redes, consulta un abogado. Una sola publicación mal redactada puede convertirte de víctima a demandada.</p>
+    </div>
+  </div>
+
+  <!-- VERIFICADOR -->
+  <div id="verificador" class="sec">
+    <p class="sec-title">¿Lo que me ocurre es acoso sexual laboral?</p>
+    <p class="sec-sub">Orientación inicial basada en la ley colombiana</p>
+
+    <div class="card">
+      <p class="q-label">1. ¿La conducta ocurrió en el contexto laboral?</p>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q1" value="si"> Sí, fue en el trabajo o en actividades laborales</label>
+        <label class="opt"><input type="radio" name="q1" value="no"> No, fue completamente fuera del trabajo</label>
+      </div>
+
+      <p class="q-label">2. ¿La conducta tuvo carácter o connotación sexual?</p>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q2" value="si"> Sí, fue de naturaleza sexual o lasciva</label>
+        <label class="opt"><input type="radio" name="q2" value="no"> No, fue otro tipo de maltrato o acoso</label>
+      </div>
+
+      <p class="q-label">3. ¿Fue realizada por alguien con quien tienes relación laboral?</p>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q3" value="si"> Sí, fue jefe, compañero, contratante o subalterno</label>
+        <label class="opt"><input type="radio" name="q3" value="no"> No, fue alguien sin relación laboral</label>
+      </div>
+
+      <p class="q-label">4. ¿La conducta fue no deseada y te causó malestar?</p>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q4" value="si"> Sí, fue en contra de mi voluntad</label>
+        <label class="opt"><input type="radio" name="q4" value="no"> No estoy segura/o</label>
+      </div>
+
+      <button class="btn-check" onclick="check()">Analizar mi situación →</button>
+
+      <div id="r-si">
+        <h3>🛡️ Tu situación podría ser acoso sexual laboral</h3>
+        <p>Las características que describes coinciden con la definición legal de acoso sexual laboral en Colombia. <strong>Tienes derecho a denunciar.</strong></p>
+        <p style="margin-top:8px">Pasos recomendados: reúne evidencia, acude al Comité de Convivencia Laboral o al Inspector de Trabajo. También puedes denunciar en la Fiscalía o en el CAIVAS.</p>
+        <p style="margin-top:8px; font-size:11px; color:rgba(255,255,255,0.45)">Esta es solo una orientación inicial. Consulta con un abogado para evaluar tu caso específico.</p>
+      </div>
+
+      <div id="r-no">
+        <h3>🔍 Puede que aplique otra figura legal</h3>
+        <p>Tu situación no encaja perfectamente con la definición de acoso sexual laboral según la ley. Sin embargo, puede existir otro tipo de acoso laboral, discriminación u otras figuras penales aplicables.</p>
+        <p style="margin-top:8px">Te recomendamos consultar con la <strong>Defensoría del Pueblo</strong> o un abogado laboralista para identificar qué figura legal protege tu situación.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">📞</span>
+        <div><p class="card-title">¿A dónde acudir?</p></div>
+      </div>
+      <ul class="law-list">
+        <li><span class="dot green">🏢</span><div><strong>Comité de Convivencia Laboral:</strong> Primera instancia en tu empresa</div></li>
+        <li><span class="dot green">🏛️</span><div><strong>Ministerio de Trabajo:</strong> mintrabajo.gov.co</div></li>
+        <li><span class="dot green">⚖️</span><div><strong>Fiscalía / URI:</strong> Para denuncia penal por Art. 210A</div></li>
+        <li><span class="dot green">🩺</span><div><strong>CAIVAS:</strong> Centro de Atención a Víctimas de Abuso Sexual</div></li>
+        <li><span class="dot green">🤝</span><div><strong>Defensoría del Pueblo:</strong> Orientación gratuita</div></li>
+        <li><span class="dot green">📚</span><div><strong>Consultorios Jurídicos:</strong> Universidades con facultad de derecho</div></li>
+      </ul>
+    </div>
+
+    <div class="disc">
+      ⚖️ Esta herramienta es orientativa. No constituye dictamen jurídico. Si estás en peligro inmediato, llama al 123 (Policía Nacional de Colombia).
+    </div>
+  </div>
+
+  <footer>Desarrollada por Vibras Positivas HM — Derechos de Autor Reservados · Ley 2365/2024 · Ley 1010/2006</footer>
+</div>
+
+<script>
+  function go() {
+    const s = document.getElementById('splash');
+    s.style.transition = 'opacity 0.5s';
+    s.style.opacity = '0';
+    setTimeout(() => { s.style.display = 'none'; document.getElementById('app').style.display = 'block'; }, 500);
+  }
+
+  function show(id, btn) {
+    document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function acc(h) {
+    h.classList.toggle('open');
+    h.nextElementSibling.classList.toggle('open');
+  }
+
+  function check() {
+    const q1 = document.querySelector('input[name="q1"]:checked');
+    const q2 = document.querySelector('input[name="q2"]:checked');
+    const q3 = document.querySelector('input[name="q3"]:checked');
+    const q4 = document.querySelector('input[name="q4"]:checked');
+    if (!q1||!q2||!q3||!q4) { alert('Por favor responde todas las preguntas.'); return; }
+    const ok = q1.value==='si' && q2.value==='si' && q3.value==='si' && q4.value==='si';
+    document.getElementById('r-si').style.display = ok ? 'block' : 'none';
+    document.getElementById('r-no').style.display = ok ? 'none' : 'block';
+    document.getElementById(ok ? 'r-si' : 'r-no').scrollIntoView({behavior:'smooth',block:'center'});
+  }
+</script>
+</body>
+</html>
